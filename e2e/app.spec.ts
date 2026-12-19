@@ -266,3 +266,11 @@ for (const [w, h] of VIEWPORTS) {
     await page.screenshot({ path: `test-results/screens/home-${w}x${h}.png` });
   });
 }
+
+test('switch profile straight from the home screen', async ({ page }) => {
+  await onboard(page);
+  await page.getByRole('button', { name: /החלפת פרופיל/ }).click();
+  await expect(page.getByRole('heading', { name: 'מי מתאמן היום?' })).toBeVisible();
+  await page.getByRole('button', { name: /ליאור/ }).click();
+  await expect(page.getByRole('heading', { name: 'היי ליאור!' })).toBeVisible();
+});

@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useMemo, useState } from 'react';
-import { CalendarDays, CheckCircle2, ChevronLeft, Clock, Download, Play, Smartphone, Volume2 } from 'lucide-react';
+import { CalendarDays, CheckCircle2, ChevronLeft, Clock, Download, Play, Smartphone, Users, Volume2 } from 'lucide-react';
 import { useApp, useProfile } from '../hooks/useApp';
 import { Mascot } from '../components/illustrations/Mascot';
 import { Illustration } from '../components/illustrations/Illustration';
@@ -13,7 +13,7 @@ import { AudioCheck } from '../components/AudioCheck';
 
 export function Home() {
   const profile = useProfile();
-  const { progress, t, ui, setUi } = useApp();
+  const { progress, t, ui, setUi, logout } = useApp();
   const nav = useNavigate();
   const now = Date.now();
   const plan = useMemo(() => buildPlan(progress, profile.settings.examDate, profile.settings.sessionMinutes, now), [progress, profile.settings, now]);
@@ -38,7 +38,20 @@ export function Home() {
         <div className="mx-auto max-w-2xl px-5 pt-5">
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
-              <p className="text-white/80">{greeting(now)},</p>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-white/80">{greeting(now)},</p>
+                <button
+                  type="button"
+                  className="flex min-h-11 items-center gap-1.5 rounded-full bg-white/20 px-3 text-sm font-semibold text-white transition active:scale-95"
+                  onClick={() => {
+                    logout();
+                    nav('/welcome', { replace: true });
+                  }}
+                  aria-label={`החלפת פרופיל (כרגע: ${profile.name})`}
+                >
+                  <Users className="h-4 w-4" aria-hidden /> החלפת פרופיל
+                </button>
+              </div>
               <h1 className="truncate text-3xl font-extrabold">היי {profile.name}!</h1>
               <p className="mt-1 text-white/90">
                 {days > 0
