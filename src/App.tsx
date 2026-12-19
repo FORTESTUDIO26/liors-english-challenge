@@ -31,6 +31,7 @@ const Mistakes = lazy(() => import('./screens/Hubs').then((m) => ({ default: m.M
 const Phonics = lazy(() => import('./screens/Hubs').then((m) => ({ default: m.PhonicsScreen })));
 const Profile = lazy(() => import('./screens/Profile').then((m) => ({ default: m.ProfileScreen })));
 const Achievements = lazy(() => import('./screens/Profile').then((m) => ({ default: m.AchievementsScreen })));
+const Lesson = lazy(() => import('./features/lessons/LessonPlayer').then((m) => ({ default: m.LessonScreen })));
 const Parents = lazy(() => import('./screens/Parents').then((m) => ({ default: m.ParentsScreen })));
 
 function RequireProfile({ children }: { children: ReactNode }) {
@@ -83,6 +84,7 @@ function AppRoutes() {
           <Route path="profile" element={<Profile />} />
           <Route path="achievements" element={<Achievements />} />
           <Route path="parents" element={<Parents />} />
+          <Route path="lesson/:id" element={<Lesson />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

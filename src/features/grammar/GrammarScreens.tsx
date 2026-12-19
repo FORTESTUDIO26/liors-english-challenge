@@ -8,6 +8,7 @@ import { TOBE_UNITS } from '../../services/readiness';
 import { MixedText } from '../runner/Feedback';
 import { markTaskDone } from '../../services/dailyPlan';
 import { useEffect } from 'react';
+import { LessonEntry } from '../lessons/LessonPlayer';
 
 const STAGES = ['מה זה To Be?', 'am · is · are', 'משפטי חיוב', 'משפטי שלילה', 'קיצורים', 'סיכום ותרגול'];
 
@@ -66,6 +67,7 @@ export function GrammarLesson() {
     <>
       <TopBar title="To Be – am · is · are" />
       <Page>
+        {stage === 0 && <LessonEntry topic="/grammar" />}
         <ol className="mt-2 flex gap-1" aria-label="שלבי השיעור">
           {STAGES.map((s, i) => (
             <li key={s} className="flex-1">

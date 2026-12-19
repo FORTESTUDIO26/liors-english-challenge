@@ -20,6 +20,7 @@ import { updateAchievements } from '../../services/achievements';
 import { ChoiceView, OrderView, QuestionHeader, TypeView, type OptState } from '../runner/QuestionViews';
 import { MixedText } from '../runner/Feedback';
 import { seeded, shuffle } from '../../utils/text';
+import { LessonEntry, LessonHelp } from '../lessons/LessonPlayer';
 
 const LEVEL = { 1: 'רמה 1', 2: 'רמה 2', 3: 'רמה 3' } as const;
 
@@ -42,6 +43,7 @@ export function PassageList({ kind }: { kind: 'listening' | 'reading' }) {
               : t('{קרא|קראי|קראו} את הקטע ו{ענה|עני|ענו} על השאלות. אפשר ללחוץ על מילה כדי לראות מה היא אומרת.')}
           </p>
         </div>
+        <LessonEntry topic={`/${kind}`} />
         {kind === 'listening' && (
           <button type="button" className="btn btn-soft mt-3 w-full" onClick={() => setAudioCheck(true)}>
             <Headphones className="h-5 w-5" aria-hidden /> בדיקת שמע ובחירת קול
@@ -393,6 +395,9 @@ function Player({ passage }: { passage: Passage }) {
         </span>
       </div>
       <h1 className="sr-only">{passage.title}</h1>
+      <div className="mb-3 flex justify-center">
+        <LessonHelp lessonId={listening ? 'listening' : 'reading'} />
+      </div>
       <div className="mb-3 grid grid-cols-2 gap-1 rounded-full bg-[#ebe8f5] p-1 lg:hidden" role="tablist">
         <button type="button" role="tab" aria-selected={tab === 'text'} className={`min-h-11 rounded-full font-semibold ${tab === 'text' ? 'bg-white text-primary shadow' : 'text-muted'}`} onClick={() => setTab('text')}>
           {listening ? 'האזנה' : 'הטקסט'}

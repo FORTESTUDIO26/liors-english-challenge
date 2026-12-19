@@ -6,6 +6,7 @@ import { CHAPTERS, VOCABULARY, wordsOnPage } from '../../data/vocabulary';
 import { CONFUSABLES } from '../../data/confusables';
 import { useApp } from '../../hooks/useApp';
 import { En, Page, ProgressBar, SectionTitle, Sheet, SpeakButton, StatusBadge, TopBar } from '../../components/ui';
+import { LessonEntry } from '../lessons/LessonPlayer';
 import { Illustration } from '../../components/illustrations/Illustration';
 import { countByStatus, status } from '../../services/learningEngine';
 import { markTaskDone } from '../../services/dailyPlan';
@@ -35,6 +36,7 @@ export function VocabHome() {
             <ProgressBar value={(total.mastered + total.learning * 0.5) / 47} className="mt-2" label="התקדמות באוצר המילים" />
           </div>
         </div>
+        <LessonEntry topic="/vocab" />
 
         <SectionTitle>{'בחרו עמוד מהספר'}</SectionTitle>
         <ul className="grid grid-cols-2 gap-3">

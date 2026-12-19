@@ -299,3 +299,169 @@ test('word bank can be turned off in the profile', async ({ page }) => {
   await expect(page.getByLabel('המשפט שלך באנגלית')).toBeVisible();
   await expect(page.getByRole('region', { name: 'מחסן מילים' })).toHaveCount(0);
 });
+
+/* ------------------------------ beginner lessons ------------------------------ */
+
+const LESSON_IDS = [
+  'pronouns', 'tobe', 'negative', 'adjectives', 'sentences', 'reading', 'listening',
+  'vocab-20-1', 'vocab-20-2', 'vocab-26-1', 'vocab-26-2', 'vocab-34-1', 'vocab-34-2', 'vocab-42-1', 'vocab-42-2',
+];
+
+async function onboardAs(page: Page, name: string, gender: 'לשון זכר' | 'לשון נקבה' | 'ניסוח ניטרלי', theme: RegExp) {
+  await page.goto('./');
+  await page.getByLabel('דילוג על הפתיחה').click();
+  await page.getByPlaceholder('שם פרטי או כינוי').fill(name);
+  await page.getByRole('button', { name: 'המשך' }).click();
+  await page.getByRole('button', { name: new RegExp(gender) }).click();
+  await page.getByRole('button', { name: 'המשך' }).click();
+  await page.getByRole('button', { name: theme }).click();
+  await page.getByRole('button', { name: /יוצאים לדרך/ }).click();
+}
+
+test('every topic offers "learn from the start" and "straight to practice"', async ({ page }) => {
+  await onboard(page);
+  const topics: [string, RegExp][] = [
+    ['/pronouns', /\/run\/pronouns$/],
+    ['/grammar', /\/run\/tobe\?focus=aff$/],
+    ['/writing', /\/run\/writing\?level=1$/],
+    ['/vocab', /\/run\/vocab$/],
+    ['/reading', /\/reading$/],
+    ['/listening', /\/listening$/],
+  ];
+  for (const [route, practice] of topics) {
+    await go(page, route);
+    const entry = page.getByRole('region', { name: 'לומדים מההתחלה' });
+    await expect(entry).toBeVisible();
+    await expect(entry.getByRole('link', { name: /ישר לתרגול/ })).toHaveAttribute('href', new RegExp(practice.source.replace(/\\\//g, '/').replace('$', '') + '$'));
+  }
+});
+
+test('pronouns lesson: forward, back, another example, guided question, then practice', async ({ page }) => {
+  await onboard(page);
+  await go(page, '/pronouns');
+  await page.getByRole('region', { name: 'לומדים מההתחלה' }).getByRole('link', { name: 'לומדים מההתחלה' }).click();
+  await expect(page.getByText('מסך 1 מתוך 23')).toBeVisible();
+  await expect(page.getByText(/שלב 1 מתוך 7/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /חזרה/ }).last()).toBeDisabled();
+  await page.getByRole('button', { name: 'הבנתי, ממשיכים' }).click();
+  await page.getByRole('button', { name: 'הבנתי, ממשיכים' }).click();
+  await expect(page.getByText('מסך 3 מתוך 23')).toBeVisible();
+  await expect(page.getByText('היא מתאמנת בכל יום.')).toBeVisible();
+  await page.getByRole('button', { name: 'אפשר עוד דוגמה?' }).click();
+  await expect(page.getByText('הוא בועט בכדור.')).toBeVisible();
+  await page.getByRole('button', { name: 'אפשר עוד דוגמה?' }).click();
+  await expect(page.getByRole('button', { name: 'אפשר עוד דוגמה?' })).toHaveCount(0);
+  await page.getByRole('button', { name: /^חזרה$/ }).click();
+  await expect(page.getByText('מסך 2 מתוך 23')).toBeVisible();
+
+  // a worked example is revealed step by step
+  await go(page, '/lesson/pronouns?s=12');
+  await expect(page.getByRole('heading', { name: 'דוגמה פתורה: My sister and I' })).toBeVisible();
+  await page.getByRole('button', { name: /השלב הבא/ }).click();
+  await page.getByRole('button', { name: /השלב הבא/ }).click();
+  await expect(page.getByText('אני חלק מהקבוצה, לכן התשובה היא We.')).toBeVisible();
+
+  // guided question: hint, a wrong answer is explained, then a retry
+  await go(page, '/lesson/pronouns?s=17');
+  await page.getByRole('button', { name: 'רמז' }).click();
+  await expect(page.getByText('כמה אנשים? בן או בת?')).toBeVisible();
+  await page.getByRole('button', { name: 'She', exact: true }).click();
+  await expect(page.getByText(/She מתאים לבת/)).toBeVisible();
+  await page.getByRole('button', { name: 'He', exact: true }).click();
+  await expect(page.getByText('אח הוא ילד אחד – He.')).toBeVisible();
+
+  // the last screen leads to the existing practice
+  await go(page, '/lesson/pronouns?s=22');
+  await expect(page.getByText('סיימת את השיעור!')).toBeVisible();
+  await page.getByRole('link', { name: 'תרגול כינויי גוף' }).click();
+  await expect(page).toHaveURL(/#\/run\/pronouns$/);
+  await expect(page.getByText(/^1\/\d+$/)).toBeVisible();
+});
+
+test('lesson activities: choose where "not" goes and build a sentence', async ({ page }) => {
+  await onboard(page);
+  await go(page, '/lesson/negative?s=5');
+  await page.getByRole('button', { name: 'להכניס את not כאן (מקום 2)' }).click();
+  await expect(page.getByText(/לא כאן/)).toBeVisible();
+  await page.getByRole('button', { name: 'להכניס את not כאן (מקום 3)' }).click();
+  await expect(page.getByText('not מגיעה מיד אחרי are.')).toBeVisible();
+  await expect(page.getByText('They are not tired.')).toBeVisible();
+
+  await go(page, '/lesson/sentences?s=2');
+  await page.getByRole('button', { name: 'They' }).click();
+  await expect(page.getByText(/They = כמה אנשים/)).toBeVisible();
+  await page.getByRole('button', { name: 'She' }).click();
+  await page.getByRole('button', { name: 'is', exact: true }).click();
+  await page.getByRole('button', { name: 'tired' }).click();
+  await expect(page.getByText('אות גדולה בהתחלה, נקודה בסוף – והמשפט מוכן!')).toBeVisible();
+});
+
+test('every lesson opens and walks to the end on a phone', async ({ page }) => {
+  test.setTimeout(240_000);
+  await onboard(page);
+  for (const id of LESSON_IDS) {
+    await go(page, `/lesson/${id}`);
+    const counter = page.getByText(/^מסך 1 מתוך \d+$/);
+    await expect(counter).toBeVisible();
+    const total = Number((await counter.textContent())!.match(/(\d+)$/)![1]);
+    for (let i = 1; i < total; i++) {
+      await noHorizontalScroll(page);
+      await page.getByRole('button', { name: 'הבנתי, ממשיכים' }).click();
+      await expect(page.getByText(`מסך ${i + 1} מתוך ${total}`)).toBeVisible();
+    }
+    await expect(page.getByText('סיימת את השיעור!')).toBeVisible();
+    await noHorizontalScroll(page);
+  }
+});
+
+test('"I need an explanation" opens the lesson and keeps the answer in progress', async ({ page }) => {
+  await onboard(page);
+  await go(page, '/run/question?id=wr-w35');
+  const input = page.getByPlaceholder('Write the sentence here…');
+  await input.fill('They are');
+  await page.getByRole('button', { name: 'אני צריכה הסבר' }).click();
+  const dialog = page.getByRole('dialog', { name: 'הסבר' });
+  await expect(dialog.getByText('בונים משפט תיאור')).toBeVisible();
+  await dialog.getByRole('button', { name: 'הבנתי, ממשיכים' }).click();
+  await expect(dialog.getByText('מסך 2 מתוך')).toBeVisible();
+  await dialog.getByRole('button', { name: 'סגירת ההסבר וחזרה לשאלה' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(input).toHaveValue('They are');
+  await expect(page.getByText('1/1')).toBeVisible();
+
+  // To Be negative questions open the "not" lesson; "חזרה לשאלה" closes it
+  await go(page, '/run/tobe?focus=neg');
+  await page.getByRole('button', { name: 'אני צריכה הסבר' }).click();
+  await expect(page.getByRole('dialog').getByText('משפטי שלילה מההתחלה')).toBeVisible();
+  await page.getByRole('dialog').getByRole('button', { name: /חזרה לשאלה/ }).first().click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+
+  // reading practice has it too
+  await go(page, '/reading/r1');
+  await page.getByRole('button', { name: 'אני צריכה הסבר' }).click();
+  await expect(page.getByRole('dialog').getByText('איך קוראים ומבינים טקסט')).toBeVisible();
+});
+
+test('no explanations during a mock exam', async ({ page }) => {
+  await onboard(page);
+  await go(page, '/exam/quick');
+  await page.getByRole('button', { name: /התחילי את המבחן/ }).click();
+  await expect(page.getByText(/שאלה 1 מתוך 10/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /צריכה הסבר/ })).toHaveCount(0);
+});
+
+test('lessons follow the chosen wording and every theme', async ({ page }) => {
+  await onboardAs(page, 'Dan', 'לשון זכר', /הרפתקה בחלל/);
+  await go(page, '/lesson/pronouns?s=3');
+  await expect(page.getByText('כשאני מדבר על עצמי, אני משתמש במילה I.')).toBeVisible();
+  await page.screenshot({ path: 'test-results/screens/lesson-space.png' });
+  await go(page, '/run/pronouns');
+  await expect(page.getByRole('button', { name: 'אני צריך הסבר' })).toBeVisible();
+
+  await page.context().clearCookies();
+  await page.evaluate(() => localStorage.clear());
+  await onboardAs(page, 'Alex', 'ניסוח ניטרלי', /אתגר ספורט/);
+  await go(page, '/lesson/sentences?s=0');
+  await expect(page.getByText(/בסוף השיעור תדעו/)).toBeVisible();
+  await page.screenshot({ path: 'test-results/screens/lesson-sports.png' });
+});

@@ -12,6 +12,7 @@ import { checkSentence, type CheckResult } from '../../services/writingChecker';
 import { chime } from '../../services/audio';
 import { updateAchievements, xpFor } from '../../services/achievements';
 import { markTaskDone } from '../../services/dailyPlan';
+import { LessonHelp } from '../lessons/LessonPlayer';
 import { seeded, shuffle } from '../../utils/text';
 
 const PRAISE = ['בדיוק!', 'יפה מאוד!', 'מצוין!', 'כל הכבוד!', 'נהדר!'];
@@ -306,6 +307,9 @@ export function PracticeRunner({ title, questions, pool = questions, kind, taskI
         </span>
       </div>
       <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wide text-muted">{title}</p>
+      <div className="-mt-1 mb-3 flex justify-center">
+        <LessonHelp question={q} />
+      </div>
 
       <section key={`${q.id}-${idx}`} className="anim-rise flex flex-1 flex-col gap-5 pb-48" aria-live="polite">
         <QuestionHeader q={q} />

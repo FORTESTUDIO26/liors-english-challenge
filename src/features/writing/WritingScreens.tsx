@@ -12,6 +12,7 @@ import { checkSentence, type CheckResult } from '../../services/writingChecker';
 import { MixedText, WriteAnalysis } from '../runner/Feedback';
 import { WriteView } from '../runner/QuestionViews';
 import { chime } from '../../services/audio';
+import { LessonEntry } from '../lessons/LessonPlayer';
 
 const PARTS = [
   {
@@ -57,6 +58,7 @@ export function WritingHome() {
     <>
       <TopBar title="כתיבת משפטי תיאור" />
       <Page>
+        <LessonEntry topic="/writing" />
         <div className="card mt-2 p-4">
           <p className="leading-relaxed">{t('כל משפט תיאור בנוי משלושה חלקים. {לחץ|לחצי|לחצו} על חלק כדי לקבל הסבר:')}</p>
           <div className="mt-3 grid grid-cols-3 gap-2" dir="ltr">

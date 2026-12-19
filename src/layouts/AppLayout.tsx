@@ -12,7 +12,7 @@ const TABS = [
 ];
 
 /** routes where the tab bar is hidden to keep the learner focused */
-const FOCUS = [/^\/run\//, /^\/exam\/[^/]+/, /^\/listening\/[^/]+/, /^\/reading\/[^/]+/, /^\/vocab\/[^/]+\/cards/, /^\/pronouns\/dice/];
+const FOCUS = [/^\/run\//, /^\/exam\/[^/]+/, /^\/listening\/[^/]+/, /^\/reading\/[^/]+/, /^\/vocab\/[^/]+\/cards/, /^\/pronouns\/dice/, /^\/lesson\//];
 
 export function AppLayout() {
   const loc = useLocation();

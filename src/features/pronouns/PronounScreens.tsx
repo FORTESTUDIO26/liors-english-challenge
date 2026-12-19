@@ -10,6 +10,7 @@ import { recordAnswer } from '../../services/learningEngine';
 import { MixedText } from '../runner/Feedback';
 import { chime } from '../../services/audio';
 import { shuffle } from '../../utils/text';
+import { LessonEntry } from '../lessons/LessonPlayer';
 
 const BOOK_EXAMPLES: [string, string][] = [
   ['Mom and I', 'We'],
@@ -40,6 +41,7 @@ export function PronounsHome() {
             כינוי גוף מחליף שם של אדם, קבוצה או חפץ. במקום לומר <En>Dan</En> שוב ושוב – אומרים <En>He</En>.
           </p>
         </div>
+        <LessonEntry topic="/pronouns" />
 
         <SectionTitle>כל כינויי הגוף</SectionTitle>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
