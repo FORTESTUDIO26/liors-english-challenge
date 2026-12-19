@@ -1,0 +1,297 @@
+import type { Passage } from '../types';
+
+/**
+ * Original reading texts for Grade 5 (Unit 1 topics). Every answer is in
+ * the text; `evidence` = indexes of the lines containing the answer.
+ * Level 1: 40–60 words · Level 2: 60–90 words · Level 3: 90–120 words.
+ */
+export const READING: Passage[] = [
+  {
+    id: 'r1', kind: 'reading', title: 'Meet My Friend', titleHe: 'הכירו את החברה שלי', format: 'תיאור אישי', level: 1, illustration: 'guitar',
+    lines: [
+      { text: 'This is my friend Dana.', he: 'זאת החברה שלי דנה.' },
+      { text: 'She is ten years old.', he: 'היא בת עשר.' },
+      { text: 'Dana is tall and funny.', he: 'דנה גבוהה ומצחיקה.' },
+      { text: 'She has a dog. It is small and white.', he: 'יש לה כלב. הוא קטן ולבן.' },
+      { text: "Dana's hobby is music.", he: 'התחביב של דנה הוא מוזיקה.' },
+      { text: 'She plays the guitar and sings a lot of songs.', he: 'היא מנגנת בגיטרה ושרה הרבה שירים.' },
+      { text: 'We are in the same class.', he: 'אנחנו באותה כיתה.' },
+      { text: 'We are best friends!', he: 'אנחנו החברות הכי טובות!' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: 'How old is Dana?', qHe: 'בת כמה דנה?', options: ['nine', 'ten', 'eleven'], answer: 1, evidence: [1], explainHe: 'במשפט השני כתוב: She is ten years old.' },
+      { id: 'q2', type: 'tf', q: "Dana's dog is big.", qHe: 'הכלב של דנה גדול.', options: ['True', 'False'], answer: 1, evidence: [3], explainHe: 'כתוב: It is small and white – הכלב קטן.' },
+      { id: 'q3', type: 'open', q: "What is Dana's hobby?", qHe: 'מה התחביב של דנה? (מילה אחת)', accept: ['music', 'music.', 'her hobby is music', "dana's hobby is music"], evidence: [4], explainHe: "חפשו את המילה hobby בטקסט: Dana's hobby is music." },
+      { id: 'q4', type: 'pronoun', q: 'In "It is small and white", what is "It"?', qHe: 'למה מתייחס It?', options: ['the dog', 'Dana', 'the guitar'], answer: 0, evidence: [3], explainHe: 'It בא מיד אחרי She has a dog – הכוונה לכלב.' },
+      { id: 'q5', type: 'title', q: 'Choose the best title.', qHe: 'בחרו את הכותרת המתאימה ביותר.', options: ['My Friend Dana', 'A Trip to the Sea', 'My New Flat'], answer: 0, evidence: [0], explainHe: 'כל הטקסט מספר על דנה, החברה של הכותב/ת.' },
+      { id: 'q6', type: 'picture', q: 'What does Dana play?', qHe: 'במה דנה מנגנת?', options: ['guitar', 'piano'], pictures: ['guitar', 'piano'], answer: 0, evidence: [5], explainHe: 'She plays the guitar – גיטרה.' },
+    ],
+  },
+  {
+    id: 'r2', kind: 'reading', title: 'My Favorite Hobby', titleHe: 'התחביב האהוב עליי', format: 'בלוג', level: 2, illustration: 'goal',
+    lines: [
+      { text: 'Hi! My name is Omer, and this is my blog.', he: 'היי! קוראים לי עומר, וזה הבלוג שלי.' },
+      { text: 'I am eleven years old, and I live in Israel.', he: 'אני בן אחת־עשרה, ואני גר בישראל.' },
+      { text: 'My favorite hobby is football.', he: 'התחביב האהוב עליי הוא כדורגל.' },
+      { text: 'I play football with my friends every Monday and Thursday.', he: 'אני משחק כדורגל עם החברים שלי כל יום שני וחמישי.' },
+      { text: 'I am not tall, but I am fast.', he: 'אני לא גבוה, אבל אני מהיר.' },
+      { text: 'I can kick the ball very far.', he: 'אני יכול לבעוט בכדור רחוק מאוד.' },
+      { text: 'My dream is to score a goal for Israel one day.', he: 'החלום שלי הוא להבקיע שער בשביל ישראל יום אחד.' },
+      { text: 'I also have another hobby: I play the piano.', he: 'יש לי גם תחביב נוסף: אני מנגן בפסנתר.' },
+      { text: 'My mother teaches me. She is very kind.', he: 'אמא שלי מלמדת אותי. היא מאוד אדיבה.' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: 'Where does Omer live?', qHe: 'איפה עומר גר?', options: ['in Brazil', 'in Israel', 'in England'], answer: 1, evidence: [1], explainHe: 'I live in Israel – בישראל.' },
+      { id: 'q2', type: 'mc', q: 'When does Omer play football?', qHe: 'מתי עומר משחק כדורגל?', options: ['every day', 'on Sunday and Tuesday', 'on Monday and Thursday'], answer: 2, evidence: [3], explainHe: 'every Monday and Thursday.' },
+      { id: 'q3', type: 'tf', q: 'Omer is tall.', qHe: 'עומר גבוה.', options: ['True', 'False'], answer: 1, evidence: [4], explainHe: 'I am not tall – הוא לא גבוה, אבל הוא מהיר.' },
+      { id: 'q4', type: 'open', q: "What is Omer's other hobby?", qHe: 'מה התחביב השני של עומר?', accept: ['piano', 'the piano', 'playing the piano', 'he plays the piano', 'play the piano', 'music'], evidence: [7], explainHe: 'I also have another hobby: I play the piano.' },
+      { id: 'q5', type: 'mc', q: 'Who teaches Omer the piano?', qHe: 'מי מלמד את עומר לנגן?', options: ['his father', 'his friend', 'his mother'], answer: 2, evidence: [8], explainHe: 'My mother teaches me – אמא שלו.' },
+      { id: 'q6', type: 'pronoun', q: 'In the last sentence, who is "She"?', qHe: 'למי מתייחס She במשפט האחרון?', options: ["Omer's mother", 'Omer', 'the piano'], answer: 0, evidence: [8], explainHe: 'She מחליף את My mother מהמשפט שלפניו.' },
+    ],
+  },
+  {
+    id: 'r3', kind: 'reading', title: 'A Special School', titleHe: 'בית ספר מיוחד', format: 'תיאור בית ספר', level: 3, illustration: 'classroom',
+    lines: [
+      { text: 'Green Hill School is a very special school.', he: 'בית הספר גרין היל הוא בית ספר מיוחד מאוד.' },
+      { text: 'It is in a small village, far from the city.', he: 'הוא נמצא בכפר קטן, רחוק מהעיר.' },
+      { text: 'There are only forty students in the school.', he: 'יש רק ארבעים תלמידים בבית הספר.' },
+      { text: 'Every classroom has big windows and a lot of plants.', he: 'בכל כיתה יש חלונות גדולים והרבה צמחים.' },
+      { text: 'The students study English, math and science, but they also study nature.', he: 'התלמידים לומדים אנגלית, חשבון ומדעים, אבל הם גם לומדים על הטבע.' },
+      { text: 'Every morning, they work in the school garden.', he: 'כל בוקר הם עובדים בגינה של בית הספר.' },
+      { text: 'They grow vegetables, and then the cook makes lunch with them.', he: 'הם מגדלים ירקות, ואז הטבח מכין מהם ארוחת צהריים.' },
+      { text: 'The students eat together in the dining room.', he: 'התלמידים אוכלים יחד בחדר האוכל.' },
+      { text: 'On Fridays, the students go on a trip to the forest.', he: 'בימי שישי התלמידים יוצאים לטיול ליער.' },
+      { text: "Their teachers say: 'Nature is our biggest classroom!'", he: 'המורים שלהם אומרים: "הטבע הוא הכיתה הכי גדולה שלנו!"' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: 'Where is the school?', qHe: 'איפה נמצא בית הספר?', options: ['in the city', 'far from the city', 'near the sea'], answer: 1, evidence: [1], explainHe: 'It is in a small village, far from the city.' },
+      { id: 'q2', type: 'open', q: 'How many students are in the school?', qHe: 'כמה תלמידים יש בבית הספר?', accept: ['forty', '40', 'forty students', '40 students'], evidence: [2], explainHe: 'There are only forty students.' },
+      { id: 'q3', type: 'mc', q: 'What do the students do every morning?', qHe: 'מה התלמידים עושים כל בוקר?', options: ['They play football.', 'They work in the garden.', 'They eat candy.'], answer: 1, evidence: [5], explainHe: 'Every morning, they work in the school garden.' },
+      { id: 'q4', type: 'order', q: 'Put the events in order.', qHe: 'סדרו את האירועים לפי הסדר בטקסט.', events: ['The students work in the garden.', 'The cook makes lunch.', 'The students eat in the dining room.'], evidence: [5, 6, 7], explainHe: 'קודם עובדים בגינה, then הטבח מבשל, ואז אוכלים בחדר האוכל.' },
+      { id: 'q5', type: 'tf', q: 'The students go on a trip on Fridays.', qHe: 'התלמידים יוצאים לטיול בימי שישי.', options: ['True', 'False'], answer: 0, evidence: [8], explainHe: 'On Fridays, the students go on a trip.' },
+      { id: 'q6', type: 'pronoun', q: 'In "Their teachers", "Their" means the teachers of…', qHe: 'Their teachers – המורים של מי?', options: ['the students', 'the vegetables', 'the city'], answer: 0, evidence: [9], explainHe: 'their = שלהם – המורים של התלמידים.' },
+      { id: 'q7', type: 'title', q: 'Choose the best title.', qHe: 'בחרו כותרת מתאימה.', options: ['A Birthday in Brazil', 'A School with a Garden', 'My New Flat'], answer: 1, evidence: [0, 5], explainHe: 'הטקסט מתאר בית ספר מיוחד עם גינה.' },
+    ],
+  },
+  {
+    id: 'r4', kind: 'reading', title: 'My Classroom', titleHe: 'הכיתה שלי', format: 'תיאור כיתה', level: 1, illustration: 'classroom',
+    lines: [
+      { text: 'This is my classroom.', he: 'זאת הכיתה שלי.' },
+      { text: 'It is on the second floor.', he: 'היא בקומה השנייה.' },
+      { text: 'There are thirty desks and a big board.', he: 'יש שלושים שולחנות ולוח גדול.' },
+      { text: 'The walls are yellow.', he: 'הקירות צהובים.' },
+      { text: 'My desk is next to the window.', he: 'השולחן שלי ליד החלון.' },
+      { text: 'Our teacher, Mrs. Katz, is kind.', he: 'המורה שלנו, גברת כץ, אדיבה.' },
+      { text: 'She teaches us English and art.', he: 'היא מלמדת אותנו אנגלית ואומנות.' },
+      { text: 'I love my classroom!', he: 'אני אוהבת את הכיתה שלי!' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: 'Which floor is the classroom on?', qHe: 'באיזו קומה הכיתה?', options: ['the first floor', 'the second floor', 'the third floor'], answer: 1, evidence: [1], explainHe: 'It is on the second floor.' },
+      { id: 'q2', type: 'open', q: 'What color are the walls?', qHe: 'באיזה צבע הקירות?', accept: ['yellow', 'they are yellow', 'the walls are yellow'], evidence: [3], explainHe: 'The walls are yellow.' },
+      { id: 'q3', type: 'mc', q: 'Where is the desk of the writer?', qHe: 'איפה השולחן של הכותבת?', options: ['next to the door', 'next to the window', 'next to the board'], answer: 1, evidence: [4], explainHe: 'My desk is next to the window.' },
+      { id: 'q4', type: 'pronoun', q: 'In "She teaches us English and art", who is "She"?', qHe: 'למי מתייחס She?', options: ['Mrs. Katz', 'the writer', 'the window'], answer: 0, evidence: [5, 6], explainHe: 'She מחליף את Mrs. Katz מהמשפט הקודם.' },
+      { id: 'q5', type: 'tf', q: 'Mrs. Katz teaches math.', qHe: 'גברת כץ מלמדת חשבון.', options: ['True', 'False'], answer: 1, evidence: [6], explainHe: 'She teaches us English and art – לא חשבון.' },
+      { id: 'q6', type: 'picture', q: 'Which picture shows the place in the text?', qHe: 'איזו תמונה מתאימה למקום שבטקסט?', options: ['classroom', 'dining room', 'bathroom'], pictures: ['classroom', 'dining-room', 'bathroom'], answer: 0, evidence: [0], explainHe: 'This is my classroom – כיתה.' },
+    ],
+  },
+  {
+    id: 'r5', kind: 'reading', title: 'My New Flat', titleHe: 'הדירה החדשה שלי', format: 'מכתב', level: 2, illustration: 'building',
+    lines: [
+      { text: 'Dear Grandma,', he: 'סבתא היקרה,' },
+      { text: 'We are in our new flat now!', he: 'אנחנו בדירה החדשה שלנו עכשיו!' },
+      { text: 'It is in a tall building on Rose Street.', he: 'היא בבניין גבוה ברחוב הוורדים.' },
+      { text: 'Our flat is on the fifth floor.', he: 'הדירה שלנו בקומה החמישית.' },
+      { text: 'It has a big kitchen, two bathrooms and three bedrooms.', he: 'יש בה מטבח גדול, שני חדרי אמבטיה ושלושה חדרי שינה.' },
+      { text: 'My bedroom is small, but it is very nice.', he: 'חדר השינה שלי קטן, אבל הוא מאוד נחמד.' },
+      { text: 'My brother and I are in the same room.', he: 'אחי ואני באותו חדר.' },
+      { text: "Mom's new sofa is in the living room. It is blue and soft.", he: 'הספה החדשה של אמא בסלון. היא כחולה ורכה.' },
+      { text: 'Please come and see the flat soon!', he: 'בבקשה בואי לראות את הדירה בקרוב!' },
+      { text: 'Love, Yoni', he: 'באהבה, יוני' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: 'Who writes the letter?', qHe: 'מי כותב את המכתב?', options: ['Grandma', 'Yoni', 'Mom'], answer: 1, evidence: [9], explainHe: 'בסוף המכתב חתום: Love, Yoni.' },
+      { id: 'q2', type: 'mc', q: 'Which floor is the flat on?', qHe: 'באיזו קומה הדירה?', options: ['the first floor', 'the fourth floor', 'the fifth floor'], answer: 2, evidence: [3], explainHe: 'Our flat is on the fifth floor.' },
+      { id: 'q3', type: 'open', q: 'How many bedrooms are in the flat?', qHe: 'כמה חדרי שינה יש בדירה?', accept: ['three', '3', 'three bedrooms', '3 bedrooms'], evidence: [4], explainHe: 'three bedrooms – שלושה.' },
+      { id: 'q4', type: 'tf', q: 'Yoni has his own room.', qHe: 'ליוני יש חדר משלו.', options: ['True', 'False'], answer: 1, evidence: [6], explainHe: 'My brother and I are in the same room – הוא חולק חדר עם אחיו.' },
+      { id: 'q5', type: 'mc', q: 'What color is the sofa?', qHe: 'באיזה צבע הספה?', options: ['blue', 'green', 'red'], answer: 0, evidence: [7], explainHe: 'It is blue and soft.' },
+      { id: 'q6', type: 'mc', q: 'What does Yoni ask Grandma to do?', qHe: 'מה יוני מבקש מסבתא?', options: ['to buy a sofa', 'to come and see the flat', 'to call him'], answer: 1, evidence: [8], explainHe: 'Please come and see the flat soon!' },
+    ],
+  },
+  {
+    id: 'r6', kind: 'reading', title: 'A Birthday Party', titleHe: 'מסיבת יום הולדת', format: 'הזמנה למסיבה', level: 2, illustration: 'balloons',
+    lines: [
+      { text: "You are invited to Ella's birthday party!", he: 'אתם מוזמנים למסיבת יום ההולדת של אלה!' },
+      { text: 'Ella is ten years old!', he: 'אלה בת עשר!' },
+      { text: 'Date: Friday, the 12th of July', he: 'תאריך: יום שישי, 12 ביולי' },
+      { text: "Time: 5 o'clock", he: 'שעה: חמש' },
+      { text: "Place: Ella's house, 4 Palm Street", he: 'מקום: הבית של אלה, רחוב הדקל 4' },
+      { text: 'We play games outside, eat pizza and candy, and dance.', he: 'אנחנו משחקים משחקים בחוץ, אוכלים פיצה וממתקים, ורוקדים.' },
+      { text: 'Please bring a swimsuit – there is a pool!', he: 'בבקשה הביאו בגד ים – יש בריכה!' },
+      { text: "Call Ella's mom, Ruth, and tell her if you can come.", he: 'התקשרו לאמא של אלה, רות, וספרו לה אם אתם יכולים לבוא.' },
+      { text: 'We hope to see you there soon!', he: 'אנחנו מקווים לראות אתכם שם בקרוב!' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: 'Whose party is it?', qHe: 'של מי המסיבה?', options: ["Ruth's", "Ella's", "Palm's"], answer: 1, evidence: [0], explainHe: "Ella's birthday party – של אלה." },
+      { id: 'q2', type: 'mc', q: 'What is the date of the party?', qHe: 'מה התאריך של המסיבה?', options: ['the 12th of July', 'the 5th of July', 'the 4th of July'], answer: 0, evidence: [2], explainHe: 'Date: Friday, the 12th of July.' },
+      { id: 'q3', type: 'open', q: 'What time is the party?', qHe: 'באיזו שעה המסיבה?', accept: ['5', 'five', "5 o'clock", "five o'clock", 'at 5', 'at five', "at five o'clock", "at 5 o'clock"], evidence: [3], explainHe: "Time: 5 o'clock." },
+      { id: 'q4', type: 'mc', q: 'Why do the children need a swimsuit?', qHe: 'למה הילדים צריכים בגד ים?', options: ['There is a pool.', 'It is cold.', 'They go to the sea.'], answer: 0, evidence: [6], explainHe: 'there is a pool – יש בריכה.' },
+      { id: 'q5', type: 'mc', q: 'Who is Ruth?', qHe: 'מי זאת רות?', options: ["Ella's sister", "Ella's mom", "Ella's teacher"], answer: 1, evidence: [7], explainHe: "Call Ella's mom, Ruth." },
+      { id: 'q6', type: 'pronoun', q: 'In "tell her if you can come", who is "her"?', qHe: 'למי מתייחסת המילה her?', options: ['Ruth', 'Ella', 'the pool'], answer: 0, evidence: [7], explainHe: 'צריך לספר לרות, אמא של אלה – her מתייחס אליה.' },
+    ],
+  },
+  {
+    id: 'r7', kind: 'reading', title: 'A Trip with My Class', titleHe: 'טיול עם הכיתה', format: 'סיפור קצר', level: 3, illustration: 'trip',
+    lines: [
+      { text: 'Today our class goes on a trip to the Dead Sea.', he: 'היום הכיתה שלנו יוצאת לטיול לים המלח.' },
+      { text: "We wait for the bus next to the school at seven o'clock.", he: 'אנחנו מחכים לאוטובוס ליד בית הספר בשעה שבע.' },
+      { text: 'Everyone is excited, but my friend Tal is not ready.', he: 'כולם נרגשים, אבל החבר שלי טל לא מוכן.' },
+      { text: "He can't find his hat!", he: 'הוא לא מוצא את הכובע שלו!' },
+      { text: 'Then our teacher gives him a hat from her bag.', he: 'אז המורה שלנו נותנת לו כובע מהתיק שלה.' },
+      { text: 'The bus ride is long because the Dead Sea is far from our city.', he: 'הנסיעה באוטובוס ארוכה כי ים המלח רחוק מהעיר שלנו.' },
+      { text: 'When we get there, it is very hot outside.', he: 'כשאנחנו מגיעים, חם מאוד בחוץ.' },
+      { text: 'We swim in the water, and we float like boats!', he: 'אנחנו שוחים במים, ואנחנו צפים כמו סירות!' },
+      { text: 'After that, we eat lunch on the beach.', he: 'אחרי זה אנחנו אוכלים ארוחת צהריים על החוף.' },
+      { text: 'At the end of the day, we are tired but very happy.', he: 'בסוף היום אנחנו עייפים אבל מאוד שמחים.' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: 'Where is the trip?', qHe: 'לאן הטיול?', options: ['to the zoo', 'to the Dead Sea', 'to the forest'], answer: 1, evidence: [0], explainHe: 'a trip to the Dead Sea – ים המלח.' },
+      { id: 'q2', type: 'open', q: 'What time do they wait for the bus?', qHe: 'באיזו שעה מחכים לאוטובוס?', accept: ['seven', '7', "seven o'clock", "7 o'clock", 'at seven', 'at 7', "at seven o'clock", "at 7 o'clock", '7:00'], evidence: [1], explainHe: "at seven o'clock – בשבע." },
+      { id: 'q3', type: 'mc', q: 'Why is Tal not ready?', qHe: 'למה טל לא מוכן?', options: ["He can't find his hat.", 'He is sick.', 'He is hungry.'], answer: 0, evidence: [3], explainHe: "He can't find his hat! – הוא לא מוצא את הכובע." },
+      { id: 'q4', type: 'mc', q: 'Who gives Tal a hat?', qHe: 'מי נותן לטל כובע?', options: ['his mom', 'the writer', 'the teacher'], answer: 2, evidence: [4], explainHe: 'our teacher gives him a hat.' },
+      { id: 'q5', type: 'order', q: 'Put the events in order.', qHe: 'סדרו את האירועים לפי הסדר.', events: ['They wait for the bus.', 'They swim in the water.', 'They eat lunch on the beach.'], evidence: [1, 7, 8], explainHe: 'קודם מחכים לאוטובוס, אחר כך שוחים, ובסוף אוכלים על החוף (After that).' },
+      { id: 'q6', type: 'tf', q: 'The bus ride is short.', qHe: 'הנסיעה באוטובוס קצרה.', options: ['True', 'False'], answer: 1, evidence: [5], explainHe: 'The bus ride is long – ארוכה, כי ים המלח רחוק.' },
+      { id: 'q7', type: 'mc', q: 'In "we float like boats", what does "like" mean?', qHe: 'מה הפירוש של like במשפט?', options: ['כמו', 'אוהבים', 'לשחק'], answer: 0, evidence: [7], explainHe: 'like כאן = כמו: אנחנו צפים כמו סירות.' },
+    ],
+  },
+  {
+    id: 'r8', kind: 'reading', title: 'A Young Gymnast', titleHe: 'מתעמלת צעירה', format: 'כתבה קצרה', level: 3, illustration: 'ribbon',
+    lines: [
+      { text: 'Shira is eleven years old, and she is a rhythmic gymnast.', he: 'שירה בת אחת־עשרה, והיא מתעמלת אומנותית.' },
+      { text: 'She trains at a club near her flat four days a week.', he: 'היא מתאמנת במועדון ליד הדירה שלה ארבעה ימים בשבוע.' },
+      { text: 'Every training starts with a warm-up. Then Shira practices with a ribbon, a hoop and a ball.', he: 'כל אימון מתחיל בחימום. אחר כך שירה מתאמנת עם סרט, חישוק וכדור.' },
+      { text: 'Her favorite one is the ribbon because it moves like a snake in the air.', he: 'האהוב עליה הוא הסרט, כי הוא זז כמו נחש באוויר.' },
+      { text: "Shira's coach, Natalie, teaches the girls special moves.", he: 'המאמנת של שירה, נטלי, מלמדת את הבנות תנועות מיוחדות.' },
+      { text: 'Sometimes Shira is tired after training, but she is never sad.', he: 'לפעמים שירה עייפה אחרי האימון, אבל היא אף פעם לא עצובה.' },
+      { text: 'In July, Shira and her team have a big competition in Tel Aviv.', he: 'ביולי יש לשירה ולקבוצה שלה תחרות גדולה בתל אביב.' },
+      { text: 'They want to win a medal.', he: 'הן רוצות לזכות במדליה.' },
+      { text: "Shira says: 'Gymnastics is hard, but it's my favorite hobby!'", he: 'שירה אומרת: "התעמלות זה קשה, אבל זה התחביב האהוב עליי!"' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: 'How many days a week does Shira train?', qHe: 'כמה ימים בשבוע שירה מתאמנת?', options: ['two days', 'four days', 'every day'], answer: 1, evidence: [1], explainHe: 'four days a week – ארבעה ימים.' },
+      { id: 'q2', type: 'picture', q: "What is Shira's favorite?", qHe: 'מה האהוב על שירה?', options: ['the ribbon', 'the hoop', 'the ball'], pictures: ['ribbon', 'hoop', 'ball'], answer: 0, evidence: [3], explainHe: 'Her favorite one is the ribbon.' },
+      { id: 'q3', type: 'mc', q: 'Who is Natalie?', qHe: 'מי זאת נטלי?', options: ["Shira's sister", "Shira's coach", "Shira's friend"], answer: 1, evidence: [4], explainHe: "Shira's coach, Natalie – המאמנת." },
+      { id: 'q4', type: 'tf', q: 'Shira is sad after training.', qHe: 'שירה עצובה אחרי האימון.', options: ['True', 'False'], answer: 1, evidence: [5], explainHe: 'she is never sad – היא אף פעם לא עצובה.' },
+      { id: 'q5', type: 'open', q: 'When is the big competition?', qHe: 'מתי התחרות הגדולה? (חודש)', accept: ['july', 'in july'], evidence: [6], explainHe: 'In July – ביולי.' },
+      { id: 'q6', type: 'pronoun', q: 'In "They want to win a medal", who are "They"?', qHe: 'מי הן They?', options: ['Shira and her team', 'Natalie and Shira', 'the people in Tel Aviv'], answer: 0, evidence: [6, 7], explainHe: 'They מחליף את Shira and her team מהמשפט הקודם.' },
+    ],
+  },
+  {
+    id: 'r9', kind: 'reading', title: 'A Special Present', titleHe: 'מתנה מיוחדת', format: 'הודעה', level: 2, illustration: 'gift',
+    lines: [
+      { text: 'Hi Grandpa!', he: 'היי סבא!' },
+      { text: 'Thank you for the special present!', he: 'תודה על המתנה המיוחדת!' },
+      { text: 'The guitar is beautiful. It is red and black.', he: 'הגיטרה יפה. היא אדומה ושחורה.' },
+      { text: 'I play it every day after school.', he: 'אני מנגנת בה כל יום אחרי בית הספר.' },
+      { text: 'My music teacher, Mr. Stone, is happy because now I can play in the school band.', he: 'המורה שלי למוזיקה, מר סטון, שמח כי עכשיו אני יכולה לנגן בלהקה של בית הספר.' },
+      { text: 'Our first concert is soon, on the 3rd of July.', he: 'ההופעה הראשונה שלנו בקרוב, ב-3 ביולי.' },
+      { text: 'Can you and Grandma come? I want to play a song for you.', he: 'אתה וסבתא יכולים לבוא? אני רוצה לנגן לכם שיר.' },
+      { text: 'Love, Maya', he: 'באהבה, מאיה' },
+    ],
+    questions: [
+      { id: 'q1', type: 'picture', q: 'What is the present?', qHe: 'מה המתנה?', options: ['a guitar', 'a piano', 'a ball'], pictures: ['guitar', 'piano', 'ball'], answer: 0, evidence: [2], explainHe: 'The guitar is beautiful – גיטרה.' },
+      { id: 'q2', type: 'mc', q: 'What colors is the guitar?', qHe: 'באילו צבעים הגיטרה?', options: ['blue and white', 'red and black', 'pink'], answer: 1, evidence: [2], explainHe: 'It is red and black.' },
+      { id: 'q3', type: 'mc', q: 'When does Maya play the guitar?', qHe: 'מתי מאיה מנגנת?', options: ['every day after school', 'on Fridays', 'in the morning'], answer: 0, evidence: [3], explainHe: 'I play it every day after school.' },
+      { id: 'q4', type: 'mc', q: 'Who is Mr. Stone?', qHe: 'מי זה מר סטון?', options: ["Maya's grandpa", "Maya's music teacher", "Maya's dad"], answer: 1, evidence: [4], explainHe: 'My music teacher, Mr. Stone.' },
+      { id: 'q5', type: 'tf', q: 'The concert is on the 3rd of July.', qHe: 'ההופעה ב-3 ביולי.', options: ['True', 'False'], answer: 0, evidence: [5], explainHe: 'on the 3rd of July – נכון.' },
+      { id: 'q6', type: 'open', q: 'What does Maya want to play for her grandparents?', qHe: 'מה מאיה רוצה לנגן לסבא ולסבתא?', accept: ['a song', 'song', 'a song on the guitar', 'she wants to play a song'], evidence: [6], explainHe: 'I want to play a song for you.' },
+    ],
+  },
+  {
+    id: 'r10', kind: 'reading', title: 'My Family and I', titleHe: 'המשפחה שלי ואני', format: 'תיאור אישי', level: 1, illustration: 'family',
+    lines: [
+      { text: 'My name is Adam.', he: 'קוראים לי אדם.' },
+      { text: 'There are five people in my family.', he: 'יש חמישה אנשים במשפחה שלי.' },
+      { text: 'My father is a doctor. He is forty.', he: 'אבא שלי רופא. הוא בן ארבעים.' },
+      { text: 'My mother teaches math.', he: 'אמא שלי מלמדת חשבון.' },
+      { text: 'I have two sisters, Gali and Shir.', he: 'יש לי שתי אחיות, גלי ושיר.' },
+      { text: 'They are funny, and they are not quiet!', he: 'הן מצחיקות, והן לא שקטות!' },
+      { text: 'We live in a flat in Haifa.', he: 'אנחנו גרים בדירה בחיפה.' },
+      { text: 'We are a happy family.', he: 'אנחנו משפחה שמחה.' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: "How many people are in Adam's family?", qHe: 'כמה אנשים במשפחה של אדם?', options: ['three', 'four', 'five'], answer: 2, evidence: [1], explainHe: 'There are five people in my family.' },
+      { id: 'q2', type: 'open', q: "How old is Adam's father?", qHe: 'בן כמה אבא של אדם?', accept: ['forty', '40', 'he is forty', 'forty years old', '40 years old'], evidence: [2], explainHe: 'He is forty – ארבעים.' },
+      { id: 'q3', type: 'mc', q: "What does Adam's mother do?", qHe: 'מה אמא של אדם עושה?', options: ['She is a doctor.', 'She teaches math.', 'She plays the piano.'], answer: 1, evidence: [3], explainHe: 'My mother teaches math. (הרופא הוא האבא.)' },
+      { id: 'q4', type: 'pronoun', q: 'In "They are funny", who are "They"?', qHe: 'מי הן They?', options: ['Gali and Shir', 'Adam and his father', 'the flat'], answer: 0, evidence: [4, 5], explainHe: 'They מחליף את two sisters, Gali and Shir.' },
+      { id: 'q5', type: 'tf', q: 'The family lives in a flat.', qHe: 'המשפחה גרה בדירה.', options: ['True', 'False'], answer: 0, evidence: [6], explainHe: 'We live in a flat in Haifa – נכון.' },
+      { id: 'q6', type: 'title', q: 'Choose the best title.', qHe: 'בחרו כותרת מתאימה.', options: ['A School Trip', 'My Family and I', 'My Favorite Song'], answer: 1, evidence: [1], explainHe: 'הטקסט מספר על המשפחה של אדם.' },
+    ],
+  },
+
+  /* ------------------------- exam-only texts ------------------------- */
+  {
+    id: 'rxa', kind: 'reading', examOnly: true, title: 'Meet Tamar', titleHe: 'הכירו את תמר', format: 'תיאור אישי', level: 2, illustration: 'trip',
+    lines: [
+      { text: 'Hello! My name is Tamar, and I am ten.', he: 'שלום! קוראים לי תמר, ואני בת עשר.' },
+      { text: 'I live in Eilat, a city in the south of Israel.', he: 'אני גרה באילת, עיר בדרום ישראל.' },
+      { text: 'It is very hot there in July and August.', he: 'חם שם מאוד ביולי ובאוגוסט.' },
+      { text: 'My hobby is swimming. I swim in the sea every Saturday with my dad.', he: 'התחביב שלי הוא שחייה. אני שוחה בים כל שבת עם אבא שלי.' },
+      { text: 'At school, my favorite subject is English.', he: 'בבית הספר המקצוע האהוב עליי הוא אנגלית.' },
+      { text: 'My English teacher is kind and funny.', he: 'המורה שלי לאנגלית אדיבה ומצחיקה.' },
+      { text: 'I am not tall, but I am strong.', he: 'אני לא גבוהה, אבל אני חזקה.' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: 'Where does Tamar live?', options: ['in Haifa', 'in Eilat', 'in Tel Aviv'], answer: 1, evidence: [1], explainHe: 'I live in Eilat.' },
+      { id: 'q2', type: 'open', q: "What is Tamar's hobby?", accept: ['swimming', 'swim', 'my hobby is swimming', 'her hobby is swimming'], evidence: [3], explainHe: 'My hobby is swimming.' },
+      { id: 'q3', type: 'mc', q: 'Who swims with Tamar?', options: ['her mom', 'her teacher', 'her dad'], answer: 2, evidence: [3], explainHe: 'with my dad – עם אבא.' },
+      { id: 'q4', type: 'tf', q: "Tamar's favorite subject is math.", options: ['True', 'False'], answer: 1, evidence: [4], explainHe: 'my favorite subject is English.' },
+      { id: 'q5', type: 'mc', q: 'Which sentence is true about Tamar?', options: ['She is tall.', 'She is strong.', 'She is old.'], answer: 1, evidence: [6], explainHe: 'I am not tall, but I am strong.' },
+    ],
+  },
+  {
+    id: 'rxb', kind: 'reading', examOnly: true, title: 'School Fair', titleHe: 'יריד בית ספרי', format: 'מודעה', level: 2, illustration: 'balloons',
+    lines: [
+      { text: 'SCHOOL FAIR!', he: 'יריד בית ספרי!' },
+      { text: 'Come to the Oak School fair on Thursday, the 18th of May.', he: 'בואו ליריד של בית הספר "אלון" ביום חמישי, 18 במאי.' },
+      { text: "It starts at 10 o'clock in the school yard.", he: 'הוא מתחיל בשעה עשר בחצר בית הספר.' },
+      { text: 'Students from every class sell candy, cakes and toys.', he: 'תלמידים מכל כיתה מוכרים ממתקים, עוגות וצעצועים.' },
+      { text: "Grade 5 students play music in the dining room at 12 o'clock.", he: 'תלמידי כיתה ה׳ מנגנים בחדר האוכל בשעה שתים־עשרה.' },
+      { text: 'The money is for a trip to the zoo.', he: 'הכסף הוא בשביל טיול לגן החיות.' },
+      { text: 'Everyone is welcome!', he: 'כולם מוזמנים!' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: 'What day is the fair?', options: ['Tuesday', 'Thursday', 'Friday'], answer: 1, evidence: [1], explainHe: 'on Thursday, the 18th of May.' },
+      { id: 'q2', type: 'mc', q: 'Where does the fair start?', options: ['in the school yard', 'in the dining room', 'at the zoo'], answer: 0, evidence: [2], explainHe: 'It starts … in the school yard.' },
+      { id: 'q3', type: 'mc', q: 'Who plays music?', options: ['the teachers', 'the parents', 'Grade 5 students'], answer: 2, evidence: [4], explainHe: 'Grade 5 students play music.' },
+      { id: 'q4', type: 'open', q: 'What is the money for?', accept: ['a trip to the zoo', 'trip to the zoo', 'the zoo', 'a trip', 'trip', 'for a trip to the zoo', 'zoo'], evidence: [5], explainHe: 'The money is for a trip to the zoo.' },
+      { id: 'q5', type: 'tf', q: 'The music is in the classroom.', options: ['True', 'False'], answer: 1, evidence: [4], explainHe: 'in the dining room – בחדר האוכל, לא בכיתה.' },
+    ],
+  },
+  {
+    id: 'rxc', kind: 'reading', examOnly: true, title: "Ben's Saturday", titleHe: 'השבת של בן', format: 'סיפור קצר', level: 2, illustration: 'flour',
+    lines: [
+      { text: 'On Saturday morning, Ben is hungry.', he: 'בשבת בבוקר בן רעב.' },
+      { text: 'He goes to the kitchen, but there is no bread.', he: 'הוא הולך למטבח, אבל אין לחם.' },
+      { text: 'Then he sees flour, eggs and milk.', he: 'אז הוא רואה קמח, ביצים וחלב.' },
+      { text: "'Let's make pancakes!' he says to his little sister, Mia.", he: '"בואי נכין פנקייקים!" הוא אומר לאחותו הקטנה, מיה.' },
+      { text: 'They make ten pancakes together.', he: 'הם מכינים יחד עשרה פנקייקים.' },
+      { text: 'The kitchen is not clean, and the children are white with flour!', he: 'המטבח לא נקי, והילדים לבנים מקמח!' },
+      { text: "Their mother laughs: 'The pancakes are sweet, but the kitchen is a mess!'", he: 'אמא שלהם צוחקת: "הפנקייקים מתוקים, אבל המטבח בבלגן!"' },
+    ],
+    questions: [
+      { id: 'q1', type: 'mc', q: 'Why does Ben go to the kitchen?', options: ['He is hungry.', 'He is tired.', 'He is cold.'], answer: 0, evidence: [0, 1], explainHe: 'Ben is hungry – הוא רעב.' },
+      { id: 'q2', type: 'mc', q: 'What do Ben and Mia make?', options: ['a cake', 'pizza', 'pancakes'], answer: 2, evidence: [3], explainHe: "Let's make pancakes!" },
+      { id: 'q3', type: 'open', q: 'How many pancakes do they make?', accept: ['ten', '10', 'ten pancakes', '10 pancakes'], evidence: [4], explainHe: 'They make ten pancakes.' },
+      { id: 'q4', type: 'pronoun', q: 'In "They make ten pancakes", who are "They"?', options: ['Ben and Mia', 'Ben and his mother', 'the eggs'], answer: 0, evidence: [3, 4], explainHe: 'They = Ben and his sister Mia.' },
+      { id: 'q5', type: 'tf', q: 'The kitchen is clean.', options: ['True', 'False'], answer: 1, evidence: [5], explainHe: 'The kitchen is not clean.' },
+    ],
+  },
+];
+
+export const READING_PRACTICE = READING.filter((p) => !p.examOnly);
+export const READING_BY_ID: Record<string, Passage> = Object.fromEntries(READING.map((p) => [p.id, p]));
+
+/** count words in a passage (for level checks) */
+export function passageWords(p: Passage): number {
+  return p.lines.map((l) => l.text).join(' ').split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+}
