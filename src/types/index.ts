@@ -269,6 +269,8 @@ export interface Settings {
   textScale: 1 | 1.15 | 1.3;
   voiceURI?: string;
   rate: 0.75 | 0.9 | 1;
+  /** word bank (correct + wrong words) where typing is needed; undefined = on */
+  wordBank?: boolean;
 }
 
 export interface Profile {

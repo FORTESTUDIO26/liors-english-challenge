@@ -126,6 +126,12 @@ export function ProfileScreen() {
         <SectionTitle>הגדרות</SectionTitle>
         <div className="card divide-y divide-[#efedf6]">
           <Toggle label="צלילים" desc="צליל קצר לתשובה נכונה ובסיום" on={s.sound} onChange={(v) => updateSettings({ sound: v })} />
+          <Toggle
+            label="מחסן מילים"
+            desc="במקומות שצריך לכתוב: מילים נכונות ולא נכונות לבחירה"
+            on={s.wordBank !== false}
+            onChange={(v) => updateSettings({ wordBank: v })}
+          />
           <Toggle label="אנימציות" desc="אפשר לכבות לתצוגה רגועה יותר" on={s.animations} onChange={(v) => updateSettings({ animations: v })} />
           <div className="px-4 py-3">
             <p className="mb-2 font-semibold">גודל טקסט</p>

@@ -274,3 +274,28 @@ test('switch profile straight from the home screen', async ({ page }) => {
   await page.getByRole('button', { name: /ליאור/ }).click();
   await expect(page.getByRole('heading', { name: 'היי ליאור!' })).toBeVisible();
 });
+
+test('word bank: build a sentence by tapping words', async ({ page }) => {
+  await onboard(page);
+  await go(page, '/run/question?id=wr-w02');
+  const bank = page.getByRole('region', { name: 'מחסן מילים' });
+  await expect(bank).toBeVisible();
+  // the bank also offers wrong words
+  await expect(bank.getByRole('button', { name: 'are', exact: true })).toBeVisible();
+  for (const w of ['She', 'is', 'happy', '.']) await bank.getByRole('button', { name: w, exact: true }).click();
+  await expect(page.getByLabel('המשפט שלך באנגלית')).toHaveValue('She is happy.');
+  await bank.getByRole('button', { name: /מחיקת מילה/ }).click();
+  await expect(page.getByLabel('המשפט שלך באנגלית')).toHaveValue('She is happy');
+  await bank.getByRole('button', { name: '.', exact: true }).click();
+  await page.getByRole('button', { name: 'בדיקת המשפט' }).click();
+  await expect(page.getByRole('button', { name: 'סיום הסבב' })).toBeVisible();
+});
+
+test('word bank can be turned off in the profile', async ({ page }) => {
+  await onboard(page);
+  await go(page, '/profile');
+  await page.getByRole('switch', { name: /מחסן מילים/ }).uncheck();
+  await go(page, '/run/question?id=wr-w02');
+  await expect(page.getByLabel('המשפט שלך באנגלית')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'מחסן מילים' })).toHaveCount(0);
+});

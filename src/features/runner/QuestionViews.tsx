@@ -5,6 +5,94 @@ import { Illustration } from '../../components/illustrations/Illustration';
 import { En, SpeakButton } from '../../components/ui';
 import { useApp } from '../../hooks/useApp';
 import { seeded, shuffle } from '../../utils/text';
+import { answerBank, appendWord, letterBank, removeLastWord, sentenceBank, spellingBank, type BankChip } from '../../services/wordBank';
+
+/* ------------------------------ word bank ------------------------------ */
+
+/** is the word bank on for this learner (default: on) */
+function useWordBankOn(): boolean {
+  const { profile } = useApp();
+  return profile?.settings.wordBank !== false;
+}
+
+/**
+ * Tappable chips with correct AND incorrect words.
+ * mode "append": builds a sentence word by word; "replace": picks one answer.
+ */
+export function WordBank({
+  chips,
+  value,
+  onChange,
+  mode,
+  disabled,
+}: {
+  chips: BankChip[];
+  value: string;
+  onChange: (v: string) => void;
+  mode: 'append' | 'replace';
+  disabled?: boolean;
+}) {
+  const { t } = useApp();
+  const [used, setUsed] = useState<string[]>([]);
+  // typing by hand or clearing the field resets which chips are used
+  const usedNow = value.trim() ? used : [];
+  return (
+    <section className="rounded-2xl border-2 border-dashed border-[#d9d6ea] bg-white/70 p-3" aria-label="מחסן מילים">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <p className="text-sm font-bold text-primary">מחסן מילים</p>
+        <p className="text-xs text-muted">{t('יש כאן מילים נכונות וגם לא נכונות – {בחר|בחרי|בחרו} בזהירות')}</p>
+      </div>
+      <div dir="ltr" lang="en" className="flex flex-wrap justify-center gap-2">
+        {chips.map((c) => {
+          const isUsed = mode === 'append' ? usedNow.includes(c.id) : value.trim().toLowerCase() === c.text.toLowerCase();
+          return (
+            <button
+              key={c.id}
+              type="button"
+              disabled={disabled || (mode === 'append' && isUsed)}
+              aria-pressed={mode === 'replace' ? isUsed : undefined}
+              className={`font-en min-h-12 min-w-12 rounded-xl border-2 px-3 py-1.5 text-lg font-bold transition active:scale-95 disabled:opacity-30 ${
+                mode === 'replace' && isUsed ? 'border-accent bg-soft text-primary-ink' : 'border-[#d9d6ea] bg-white'
+              }`}
+              onClick={() => {
+                if (mode === 'append') {
+                  onChange(appendWord(value, c.text));
+                  setUsed([...usedNow, c.id]);
+                } else onChange(c.text);
+              }}
+            >
+              {c.text}
+            </button>
+          );
+        })}
+      </div>
+      {mode === 'append' && value.trim() && !disabled && (
+        <div className="mt-2 flex justify-center gap-2">
+          <button
+            type="button"
+            className="btn btn-ghost !min-h-11 text-sm"
+            onClick={() => {
+              onChange(removeLastWord(value));
+              setUsed(usedNow.slice(0, -1));
+            }}
+          >
+            <Delete className="h-4 w-4" aria-hidden /> מחיקת מילה
+          </button>
+          <button
+            type="button"
+            className="btn btn-ghost !min-h-11 text-sm"
+            onClick={() => {
+              onChange('');
+              setUsed([]);
+            }}
+          >
+            <RotateCcw className="h-4 w-4" aria-hidden /> ניקוי
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
 
 /* ------------------------------ question header ------------------------------ */
 
@@ -197,6 +285,8 @@ export function TypeView({
 }) {
   const ref = useRef<HTMLInputElement>(null);
   const border = state === 'correct' ? '!border-ok !bg-ok-soft' : state === 'wrong' ? '!border-bad !bg-bad-soft' : '';
+  const bankOn = useWordBankOn();
+  const chips = useMemo(() => (q.spell === 'missing' ? [] : q.spell === 'free' ? spellingBank(q) : answerBank(q)), [q]);
   if (q.spell === 'missing') {
     return (
       <div className="flex flex-col items-center gap-4">
@@ -225,6 +315,7 @@ export function TypeView({
           onChange={(e) => onChange(e.target.value.replace(/[^a-zA-Z]/g, '').slice(-1))}
           onKeyDown={(e) => e.key === 'Enter' && onSubmit?.()}
         />
+        {bankOn && <WordBank chips={letterBank(q)} value={value} onChange={onChange} mode="replace" disabled={disabled} />}
       </div>
     );
   }
@@ -232,6 +323,7 @@ export function TypeView({
     return <ScrambleView q={q} value={value} onChange={onChange} disabled={disabled} border={border} />;
   }
   return (
+    <div className="flex flex-col gap-3">
     <input
       ref={ref}
       className={`input-en ${border}`}
@@ -250,6 +342,8 @@ export function TypeView({
       onChange={(e) => onChange(e.target.value)}
       onKeyDown={(e) => e.key === 'Enter' && onSubmit?.()}
     />
+    {bankOn && <WordBank chips={chips} value={value} onChange={onChange} mode={q.spell === 'free' ? 'replace' : 'append'} disabled={disabled} />}
+    </div>
   );
 }
 
@@ -298,6 +392,7 @@ export function scrambleToWord(q: TypeQuestion, value: string): string {
 /* ------------------------------ writing ------------------------------ */
 
 export function WriteView({
+  q,
   value,
   onChange,
   onSubmit,
@@ -312,6 +407,8 @@ export function WriteView({
   scaffold?: boolean;
 }) {
   const ref = useRef<HTMLInputElement>(null);
+  const bankOn = useWordBankOn();
+  const chips = useMemo(() => sentenceBank(q.task, q.id), [q.task, q.id]);
   return (
     <div className="flex flex-col gap-3">
       {scaffold && (
@@ -341,6 +438,7 @@ export function WriteView({
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && onSubmit?.()}
       />
+      {bankOn && <WordBank chips={chips} value={value} onChange={onChange} mode="append" disabled={disabled} />}
     </div>
   );
 }
